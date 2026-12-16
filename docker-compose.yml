@@ -1,0 +1,17 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["5672:5672", "15672:15672"]
+    environment: {RABBITMQ_DEFAULT_USER: guest, RABBITMQ_DEFAULT_PASS: guest}
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  postgres:
+    image: postgres:16
+    ports: ["5432:5432"]
+    environment: {POSTGRES_DB: travelforge, POSTGRES_USER: travelforge, POSTGRES_PASSWORD: travelforge}
+    volumes: ["travelforge_pg:/var/lib/postgresql/data"]
+volumes:
+  travelforge_pg:
